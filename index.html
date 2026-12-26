@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Cambridge B2 First</title>
+  <!-- Easy-to-read Google Fonts with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       SAN FRANCISCO 49ERS DESIGN TOKENS & THEME SYSTEM
+       ========================================================================== */
+    :root {
+      --sf-red: #AA0000;
+      --sf-red-bright: #D50A0A;
+      --sf-red-deep: #7A0000;
+      --sf-gold: #B3995D;
+      --sf-gold-bright: #DFC481;
+      --sf-gold-dark: #856E39;
+      --sf-black: #111111;
+      --sf-white: #FFFFFF;
+
+      --correct: #16a34a;
+      --correct-bg: rgba(22, 163, 74, 0.16);
+      --incorrect: #dc2626;
+      --incorrect-bg: rgba(220, 38, 38, 0.16);
+      --partial: #d97706;
+      --partial-bg: rgba(217, 119, 6, 0.18);
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --transition: 0.22s ease;
+    }
+
+    /* Dark Mode (Default — Levi's Stadium Night Look) */
+    [data-theme="dark"] {
+      --bg-page: #0a0a0c;
+      --bg-surface: #111111;
+      --bg-card: #18181b;
+      --bg-card-alt: #222226;
+      --bg-header: rgba(17, 17, 17, 0.96);
+      --text-primary: #FFFFFF;
+      --text-secondary: #d4d4d8;
+      --text-muted: #a1a1aa;
+      --border-subtle: rgba(179, 153, 93, 0.42);
+      --border-card: rgba(255, 255, 255, 0.14);
+      --input-bg: #121215;
+      --input-text: #FFFFFF;
+      --passage-bg: #141417;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.6);
+      --badge-bg: rgba(170, 0, 0, 0.35);
+      --badge-text: #DFC481;
+      --selected-fill: rgba(213, 10, 10, 0.25);
+      --selected-border: #D50A0A;
+    }
+
+    /* Light Mode (Crisp Academic Daylight Look) */
+    [data-theme="light"] {
+      --bg-page: #f4f1ea;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #f8f5ef;
+      --bg-header: rgba(170, 0, 0, 0.98);
+      --text-primary: #111111;
+      --text-secondary: #27272a;
+      --text-muted: #52525b;
+      --border-subtle: rgba(170, 0, 0, 0.28);
+      --border-card: #d4cfc4;
+      --input-bg: #FFFFFF;
+      --input-text: #111111;
+      --passage-bg: #fcfaf5;
+      --shadow-card: 0 8px 24px rgba(17, 17, 17, 0.08);
+      --badge-bg: rgba(170, 0, 0, 0.12);
+      --badge-text: #AA0000;
+      --selected-fill: rgba(170, 0, 0, 0.16);
+      --selected-border: #AA0000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    h1, h2, h3, h4, .brand-title {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    }
+
+    /* ==========================================================================
+       SHINY 49ERS-THEMED BORDERS (Name, Date & All Answer Boxes)
+       ========================================================================== */
+    .shiny-input,
+    input[type="text"].answer-box,
+    input[type="date"].answer-box,
+    select.answer-box {
+      border: 2px solid var(--sf-red-bright) !important;
+      box-shadow:
+        0 0 8px rgba(213, 10, 10, 0.55),
+        0 0 3px rgba(179, 153, 93, 0.75),
+        inset 0 0 5px rgba(170, 0, 0, 0.18) !important;
+      background-color: var(--input-bg);
+      color: var(--input-text);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.52rem 0.78rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color var(--transition), color var(--transition);
+      outline: none;
+    }
+
+    .shiny-input:focus,
+    input[type="text"].answer-box:focus,
+    input[type="date"].answer-box:focus,
+    select.answer-box:focus {
+      border-color: var(--sf-gold-bright) !important;
+      box-shadow:
+        0 0 14px rgba(179, 153, 93, 0.85),
+        0 0 8px rgba(213, 10, 10, 0.65),
+        inset 0 0 6px rgba(179, 153, 93, 0.22) !important;
+      transform: translateY(-1px);
+    }
+
+    .shiny-input:disabled,
+    input.answer-box:disabled,
+    select.answer-box:disabled {
+      opacity: 0.9;
+      cursor: not-allowed;
+    }
+
+    .state-correct {
+      border-color: var(--correct) !important;
+      background-color: var(--correct-bg) !important;
+      box-shadow: 0 0 10px rgba(22, 163, 74, 0.55) !important;
+    }
+    .state-incorrect {
+      border-color: var(--incorrect) !important;
+      background-color: var(--incorrect-bg) !important;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.55) !important;
+    }
+    .state-partial {
+      border-color: var(--partial) !important;
+      background-color: var(--partial-bg) !important;
+      box-shadow: 0 0 10px rgba(217, 119, 6, 0.55) !important;
+    }
+
+    /* ==========================================================================
+       3D TACTILE BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      border-bottom-width: 5px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #dfc481, #b3995d);
+      color: #111111;
+      border-color: #f3dfb0;
+      border-bottom-color: #6e5a2c;
+      box-shadow: 0 6px 14px rgba(179, 153, 93, 0.35);
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #d50a0a, #aa0000);
+      color: #ffffff;
+      border-color: #f87171;
+      border-bottom-color: #5c0000;
+      box-shadow: 0 6px 14px rgba(170, 0, 0, 0.45);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+      border-bottom-color: rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border-color: var(--border-card);
+      border-bottom-color: #5c0000;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-check {
+      background: linear-gradient(180deg, #d50a0a, #aa0000);
+      color: #ffffff;
+      border-color: var(--sf-gold-bright);
+      border-bottom-color: #5c0000;
+      box-shadow: 0 6px 16px rgba(170, 0, 0, 0.45);
+    }
+
+    .btn-print {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      color: #ffffff;
+      border-color: #86efac;
+      border-bottom-color: #0f5327;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.35);
+    }
+
+    /* ==========================================================================
+       HEADER & PROGRESS BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      border-bottom: 3px solid var(--sf-gold);
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand { display: flex; flex-direction: column; gap: 0.1rem; }
+    .brand-title { font-size: clamp(1.05rem, 2.3vw, 1.38rem); font-weight: 900; color: #ffffff; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 0.79rem; color: var(--sf-gold-bright); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+
+    .progress-wrapper { background: rgba(0, 0, 0, 0.35); padding: 0.48rem 1.15rem 0.65rem; }
+    .progress-inner { max-width: 1120px; margin: 0 auto; }
+    .progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: #f4f4f5; margin-bottom: 0.35rem; gap: 0.5rem; flex-wrap: wrap; font-weight: 600; }
+    .progress-track { width: 100%; height: 11px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #AA0000, #D50A0A, #B3995D, #DFC481); border-radius: 999px; transition: width 0.4s ease; }
+
+    /* Quick Jump Tabs */
+    .step-nav {
+      max-width: 1120px;
+      margin: 1rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      justify-content: center;
+    }
+
+    .step-pill {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 2px solid var(--border-card);
+      border-bottom-width: 4px;
+      padding: 0.38rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .step-pill:hover { border-color: var(--sf-gold); color: var(--text-primary); transform: translateY(-1px); }
+    .step-pill.active { background: var(--sf-red); color: #ffffff; border-color: var(--sf-gold-bright); border-bottom-color: #5c0000; box-shadow: 0 0 12px rgba(213, 10, 10, 0.45); }
+    .step-pill.done::after { content: "✓"; color: #4ade80; font-weight: 900; }
+
+    /* ==========================================================================
+       MAIN CONTAINER & SECTIONS
+       ========================================================================== */
+    .main-container { max-width: 1050px; margin: 1.25rem auto 3rem; padding: 0 1rem; }
+
+    .section-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+      box-shadow: var(--shadow-card);
+      animation: fadeIn 0.28s ease;
+    }
+    .section-card.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-header {
+      border-bottom: 3px solid var(--sf-gold);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--sf-gold);
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title { font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 900; color: var(--text-primary); line-height: 1.25; }
+    .section-desc { color: var(--text-secondary); margin-top: 0.35rem; font-size: 0.98rem; }
+    .marks-chip { background: var(--sf-red); color: var(--sf-gold-bright); border: 2px solid var(--sf-gold); padding: 0.42rem 0.88rem; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 900; white-space: nowrap; }
+
+    /* Intro Image1 Container (ONLY shown in Step 0) */
+    .intro-logo-wrap {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 1rem;
+      border: 3px solid var(--sf-gold);
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+
+    .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin: 1.25rem 0 1.75rem; }
+    .overview-box { background: var(--bg-card-alt); border: 1px solid var(--border-card); border-left: 5px solid var(--sf-red); border-radius: var(--radius-sm); padding: 0.85rem 1rem; }
+    .overview-box strong { display: block; color: var(--text-primary); font-size: 0.95rem; }
+    .overview-box span { color: var(--text-secondary); font-size: 0.86rem; }
+
+    .student-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+      background: var(--bg-card-alt);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.5rem;
+    }
+    .form-group label { display: block; font-weight: 800; margin-bottom: 0.4rem; color: var(--text-primary); font-size: 0.95rem; }
+    .form-group input { width: 100%; }
+
+    /* Reading Passage */
+    .passage-box {
+      background: var(--passage-bg);
+      border: 1px solid var(--border-card);
+      border-left: 5px solid var(--sf-red);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.45rem;
+      margin-bottom: 1.4rem;
+      color: var(--text-primary);
+      font-size: 1.02rem;
+      line-height: 1.85;
+    }
+    .passage-box h3 { font-size: 1.22rem; margin-bottom: 0.75rem; color: var(--sf-gold-bright); font-weight: 800; }
+    [data-theme="light"] .passage-box h3 { color: var(--sf-red); }
+    .passage-box p { margin-bottom: 0.95rem; }
+    .passage-box p:last-child { margin-bottom: 0; }
+
+    .gap-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--sf-red); color: var(--sf-gold-bright);
+      font-weight: 900; font-size: 0.8rem; min-width: 24px; height: 24px;
+      padding: 0 6px; border-radius: 6px; margin: 0 3px; vertical-align: middle;
+      border: 1px solid var(--sf-gold);
+    }
+
+    .inline-input { width: 150px; max-width: 100%; display: inline-block; margin: 2px 4px; padding: 0.28rem 0.55rem !important; font-size: 0.95rem !important; font-weight: 700; }
+    .inline-select { width: auto; min-width: 135px; max-width: 100%; display: inline-block; margin: 2px 4px; padding: 0.28rem 0.55rem !important; font-size: 0.95rem !important; font-weight: 700; }
+    .stem-tag { display: inline-block; background: rgba(179, 153, 93, 0.22); color: var(--sf-gold-bright); border: 1px solid var(--sf-gold); font-weight: 900; font-size: 0.78rem; padding: 1px 7px; border-radius: 5px; letter-spacing: 0.05em; margin-left: 3px; }
+    [data-theme="light"] .stem-tag { color: #7a5c18; background: rgba(179, 153, 93, 0.25); }
+
+    /* Question Cards & Light Transparent Scarlet Red Selected Fill */
+    .q-list { display: flex; flex-direction: column; gap: 1rem; }
+    .q-card { background: var(--bg-card-alt); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 1rem 1.2rem; }
+    .q-card.correct-card { border-color: var(--correct); background: var(--correct-bg); }
+    .q-card.incorrect-card { border-color: var(--incorrect); background: var(--incorrect-bg); }
+    .q-card.partial-card { border-color: var(--partial); background: var(--partial-bg); }
+    .q-prompt { font-weight: 700; color: var(--text-primary); margin-bottom: 0.72rem; display: flex; align-items: flex-start; gap: 0.55rem; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      background: var(--input-bg);
+      border: 2px solid var(--border-subtle);
+      border-bottom-width: 4px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 0.62rem 0.85rem;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      transition: all 0.14s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--sf-red-bright);
+      transform: translateY(-1px);
+    }
+
+    .option-label:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Light Transparent Scarlet Red fill when selected */
+    .option-label:has(input:checked),
+    .option-label.selected-opt {
+      background: var(--selected-fill) !important;
+      border-color: var(--selected-border) !important;
+      box-shadow: 0 0 12px rgba(213, 10, 10, 0.45), inset 0 0 6px rgba(170, 0, 0, 0.18) !important;
+    }
+
+    .option-label input[type="radio"] { margin-top: 0.25rem; accent-color: var(--sf-red-bright); width: 16px; height: 16px; flex-shrink: 0; }
+    .option-label.opt-correct { border-color: var(--correct) !important; background: var(--correct-bg) !important; box-shadow: 0 0 9px rgba(22, 163, 74, 0.5) !important; }
+    .option-label.opt-wrong { border-color: var(--incorrect) !important; background: var(--incorrect-bg) !important; box-shadow: 0 0 9px rgba(220, 38, 38, 0.5) !important; }
+
+    .feedback-line { margin-top: 0.65rem; font-size: 0.88rem; font-weight: 600; padding: 0.5rem 0.75rem; border-radius: 7px; background: rgba(0, 0, 0, 0.24); color: var(--text-primary); }
+    [data-theme="light"] .feedback-line { background: rgba(17, 17, 17, 0.06); }
+
+    .keyword-box { display: inline-block; background: var(--sf-red); color: var(--sf-gold-bright); border: 2px solid var(--sf-gold); font-weight: 900; letter-spacing: 0.08em; padding: 0.2rem 0.82rem; border-radius: 6px; margin: 0.4rem 0; font-size: 0.95rem; }
+    .kwt-input { width: 100%; max-width: 360px; margin: 0.35rem 0; }
+
+    /* Part 6 Sentence Pool */
+    .sentence-pool { background: var(--bg-card-alt); border: 2px solid var(--sf-gold); border-radius: var(--radius-sm); padding: 1rem 1.2rem; margin-bottom: 1.25rem; }
+    .sentence-pool h4 { color: var(--sf-gold-bright); margin-bottom: 0.65rem; font-size: 1rem; }
+    [data-theme="light"] .sentence-pool h4 { color: var(--sf-red); }
+    .sentence-pool ul { list-style: none; display: flex; flex-direction: column; gap: 0.48rem; }
+    .sentence-pool li { font-size: 0.94rem; color: var(--text-primary); padding: 0.42rem 0.7rem; background: var(--passage-bg); border-radius: 6px; border-left: 4px solid var(--sf-red-bright); transition: opacity 0.2s ease, text-decoration 0.2s ease; }
+    .sentence-pool li.used-sentence { opacity: 0.45; text-decoration: line-through; border-left-color: var(--sf-gold); }
+
+    /* Part 7 Profiles */
+    .profiles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .profile-card { background: var(--passage-bg); border: 1px solid var(--border-card); border-top: 4px solid var(--sf-red); border-radius: var(--radius-sm); padding: 1rem 1.15rem; font-size: 0.94rem; }
+    .profile-card h4 { color: var(--sf-gold-bright); margin-bottom: 0.45rem; font-size: 1.02rem; }
+    [data-theme="light"] .profile-card h4 { color: var(--sf-red); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+
+    .check-bar { margin-top: 1.5rem; padding: 1rem 1.15rem; background: var(--bg-card-alt); border-radius: var(--radius-sm); border: 2px dashed var(--sf-gold); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; }
+    .part-score-banner { font-weight: 900; font-size: 1.02rem; color: var(--sf-gold-bright); }
+    [data-theme="light"] .part-score-banner { color: var(--sf-red); }
+    .section-footer { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--border-card); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+
+    /* ==========================================================================
+       RESULTS DASHBOARD
+       ========================================================================== */
+    .results-hero {
+      background: linear-gradient(135deg, #111111, #7a0000 60%, #aa0000);
+      color: #ffffff;
+      border: 3px solid var(--sf-gold);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .results-hero h2 { font-size: clamp(1.35rem, 2.8vw, 1.9rem); color: var(--sf-gold-bright); margin-bottom: 0.25rem; }
+    .cefr-badge { display: inline-block; background: linear-gradient(180deg, #dfc481, #b3995d); color: #111111; font-weight: 900; padding: 0.38rem 0.95rem; border-radius: 999px; font-size: 0.98rem; margin-top: 0.5rem; border: 2px solid #f3dfb0; }
+
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; margin: 1.5rem 0; }
+    .chart-card { background: var(--bg-card-alt); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 1.15rem; }
+    .chart-card h3 { font-size: 1.05rem; color: var(--text-primary); margin-bottom: 0.85rem; border-bottom: 1px solid var(--border-card); padding-bottom: 0.45rem; }
+
+    .skill-row { margin-bottom: 0.85rem; }
+    .skill-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--text-primary); }
+    .skill-track { width: 100%; height: 14px; background: rgba(148, 163, 184, 0.25); border-radius: 999px; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+    .breakdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0.8rem; margin: 1.25rem 0; }
+    .breakdown-card { background: var(--bg-card-alt); border: 1px solid var(--border-card); border-top: 4px solid var(--sf-red); border-radius: var(--radius-sm); padding: 0.85rem; text-align: center; }
+    .breakdown-card h4 { font-size: 0.88rem; color: var(--text-secondary); }
+    .breakdown-card .big-num { font-size: 1.4rem; font-weight: 900; color: var(--text-primary); margin: 0.25rem 0; }
+
+    .recs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+    .rec-card { background: var(--bg-card-alt); border: 1px solid var(--border-card); border-left: 5px solid var(--sf-gold); border-radius: var(--radius-sm); padding: 0.9rem 1rem; font-size: 0.92rem; }
+    .rec-card strong { display: block; color: var(--sf-gold-bright); margin-bottom: 0.25rem; }
+    [data-theme="light"] .rec-card strong { color: var(--sf-red); }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 999;
+      background: var(--sf-red); color: #ffffff; border: 2px solid var(--sf-gold);
+      padding: 0.8rem 1.25rem; border-radius: var(--radius-sm);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5); font-weight: 800; font-size: 0.92rem;
+      opacity: 0; pointer-events: none; transform: translateY(12px); transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       PRINT STYLES — Starts cleanly at the top of page 1
+       ========================================================================== */
+    @media print {
+      @page { margin: 0.45in; size: auto; }
+      body { background: #ffffff !important; color: #111111 !important; font-size: 10.5pt; margin: 0 !important; padding: 0 !important; }
+      .site-header, .step-nav, .no-print, .section-footer, .check-bar, .toast { display: none !important; }
+      .main-container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .section-card { display: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; background: #ffffff !important; }
+      #section-results { display: block !important; page-break-before: avoid; }
+      .results-hero { background: #AA0000 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .chart-card, .breakdown-card, .rec-card { break-inside: avoid; page-break-inside: avoid; background: #f8f5ef !important; color: #111111 !important; border: 1px solid #d4cfc4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .skill-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .inline-input { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- STICKY HEADER -->
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-title">Mr. Rocha’s English Class: Cambridge B2 First</div>
+        <div class="brand-subtitle">San Francisco 49ers Edition • 7 Parts • 52 Questions • 70 Marks</div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn btn-outline-light" type="button" aria-label="Toggle Dark or Light Mode">
+          <span id="themeIcon">☀️</span> <span id="themeLabel">Light Mode</span>
+        </button>
+        <button id="topSubmitBtn" class="btn btn-gold" type="button" onclick="openResults()">
+          📊 Submit &amp; View Results
+        </button>
+      </div>
+    </div>
+    <div class="progress-wrapper">
+      <div class="progress-inner">
+        <div class="progress-meta">
+          <span id="progressSectionText">Introduction</span>
+          <span id="progressPercentText">0 of 7 parts checked (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- QUICK NAVIGATION PILLS -->
+  <nav class="step-nav no-print" id="stepNav" aria-label="Worksheet Sections"></nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+
+    <!-- STEP 0: INTRODUCTION (Image1 ONLY appears here) -->
+    <section class="section-card active" id="section-0">
+      <div class="intro-logo-wrap" id="introLogoContainer">
+        <img id="introImage1" src="Image1.jpg" alt="Mr. Rocha's English Class" style="max-width:100%; max-height:280px; width:auto; height:auto; object-fit:contain; display:block; margin:0 auto; border-radius:10px;" />
+      </div>
+
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Welcome • Introduction</span>
+          <h1 class="section-title">Mr. Rocha’s English Class: Cambridge B2 First</h1>
+          <p class="section-desc">Interactive Reading &amp; Use of English worksheet covering autonomous drone racing, extreme freediving, mountain biking biomechanics, a teenage Mars rover team, urban parkour architecture, and four young creators.</p>
+        </div>
+        <div class="marks-chip">Total: 70 Marks</div>
+      </div>
+
+      <div class="student-form">
+        <div class="form-group">
+          <label for="studentName">Student Full Name</label>
+          <input type="text" id="studentName" class="shiny-input" placeholder="Type your full name here..." />
+        </div>
+        <div class="form-group">
+          <label for="studentDate">Date (Dropdown Calendar)</label>
+          <input type="date" id="studentDate" class="shiny-input" />
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="overview-box"><strong>Part 1 • Multiple-Choice Cloze</strong><span>8 questions • 8 marks (Drone Racing)</span></div>
+        <div class="overview-box"><strong>Part 2 • Open Cloze</strong><span>8 questions • 8 marks (Freediving Physics)</span></div>
+        <div class="overview-box"><strong>Part 3 • Word Formation</strong><span>8 questions • 8 marks (MTB Biomechanics)</span></div>
+        <div class="overview-box"><strong>Part 4 • Key Word Transformation</strong><span>6 questions • 12 marks (Paraphrasing)</span></div>
+        <div class="overview-box"><strong>Part 5 • Multiple Choice</strong><span>6 questions • 12 marks (Mars Rover Team)</span></div>
+        <div class="overview-box"><strong>Part 6 • Gapped Text</strong><span>6 questions • 12 marks (Urban Parkour)</span></div>
+        <div class="overview-box"><strong>Part 7 • Multiple Matching</strong><span>10 questions • 10 marks (4 Creators)</span></div>
+      </div>
+
+      <div class="section-footer" style="justify-content: flex-end;">
+        <button class="btn btn-gold" type="button" onclick="goToStep(1)">Start Part 1 →</button>
+      </div>
+    </section>
+
+    <!-- PART 1: MULTIPLE-CHOICE CLOZE -->
+    <section class="section-card" id="section-1">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Part 1 • Use of English</span>
+          <h2 class="section-title">Multiple-Choice Cloze</h2>
+          <p class="section-desc">Read the text and choose the best word (A, B, C, or D) for each gap (1–8). 1 mark each.</p>
+        </div>
+        <div class="marks-chip">8 Questions • 8 Marks</div>
+      </div>
+
+      <div class="passage-box">
+        <h3>Autonomous Drone Racing &amp; Engineering</h3>
+        <p>
+          Inside darkened arenas lit by glowing LED gates, custom-built racing drones now scream past obstacles at speeds that used to be impossible without human pilots. Developing software capable of navigating these tight courses requires engineers to <span class="gap-num">1</span> up with creative solutions under strict weight limits.
+        </p>
+        <p>
+          Every onboard processor must <span class="gap-num">2</span> decisions in milliseconds using data from high-speed cameras and motion sensors. Unlike human racers who rely on instinct, autonomous drones depend on mathematical models to <span class="gap-num">3</span> track of their exact position in three-dimensional space.
+        </p>
+        <p>
+          During test flights, minor software bugs frequently <span class="gap-num">4</span> to spectacular crashes against carbon-fiber frames. Rather than getting discouraged, student teams take <span class="gap-num">5</span> in analyzing flight logs to pinpoint exactly what went wrong.
+        </p>
+        <p>
+          As battery density improves, autonomous drones are beginning to <span class="gap-num">6</span> human champions in head-to-head races. Beyond entertainment, this technology holds immense <span class="gap-num">7</span> for search-and-rescue missions inside collapsed buildings where sending people would put lives at <span class="gap-num">8</span>.
+        </p>
+      </div>
+
+      <div class="q-list" id="part1-questions"></div>
+
+      <div class="check-bar">
+        <button class="btn btn-check" id="check-btn-1" type="button" onclick="checkPart(1)">✓ Check Answers (Part 1)</button>
+        <span class="part-score-banner" id="score-banner-1">Not checked yet</span>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-secondary" type="button" onclick="goToStep(0)">← Previous: Intro</button>
+        <button class="btn btn-red" type="button" onclick="goToStep(2)">Next: Part 2 →</button>
+      </div>
+    </section>
+
+    <!-- PART 2: OPEN CLOZE -->
+    <section class="section-card" id="section-2">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Part 2 • Use of English</span>
+          <h2 class="section-title">Open Cloze</h2>
+          <p class="section-desc">Type <strong>ONE single word</strong> that best fits each gap (9–16). Case-insensitive.</p>
+        </div>
+        <div class="marks-chip">8 Questions • 8 Marks</div>
+      </div>
+
+      <div class="passage-box">
+        <h3>Extreme Freediving &amp; Underwater Physics</h3>
+        <p>
+          Freediving is the art of descending into the ocean <span class="gap-num">9</span> <input type="text" class="answer-box inline-input" id="p2-9" placeholder="Word 9" aria-label="Gap 9" /> a single breath of air, without scuba tanks or breathing tubes. As a diver sinks deeper, the surrounding water pressure increases dramatically, compressing the air inside the lungs to a fraction <span class="gap-num">10</span> <input type="text" class="answer-box inline-input" id="p2-10" placeholder="Word 10" aria-label="Gap 10" /> its normal size.
+        </p>
+        <p>
+          At roughly thirty meters down, something remarkable happens: the diver stops needing to kick in <span class="gap-num">11</span> <input type="text" class="answer-box inline-input" id="p2-11" placeholder="Word 11" aria-label="Gap 11" /> to move downward. Because the body becomes denser <span class="gap-num">12</span> <input type="text" class="answer-box inline-input" id="p2-12" placeholder="Word 12" aria-label="Gap 12" /> the surrounding seawater, gravity takes over and pulls the athlete effortlessly into the blue.
+        </p>
+        <p>
+          To conserve oxygen, elite freedivers trigger what scientists call the mammalian dive reflex. Their heart rate slows down significantly <span class="gap-num">13</span> <input type="text" class="answer-box inline-input" id="p2-13" placeholder="Word 13" aria-label="Gap 13" /> blood shifts away from the arms and legs toward the brain and vital organs.
+        </p>
+        <p>
+          Even though world-record holders spend over four minutes beneath the surface, safety divers are always stationed nearby <span class="gap-num">14</span> <input type="text" class="answer-box inline-input" id="p2-14" placeholder="Word 14" aria-label="Gap 14" /> case someone blacks out during the final ascent. In this demanding sport, strict discipline matters just <span class="gap-num">15</span> <input type="text" class="answer-box inline-input" id="p2-15" placeholder="Word 15" aria-label="Gap 15" /> much as raw physical strength, and nobody is <span class="gap-num">16</span> <input type="text" class="answer-box inline-input" id="p2-16" placeholder="Word 16" /> allowed to dive alone.
+        </p>
+      </div>
+
+      <div id="part2-feedback"></div>
+
+      <div class="check-bar">
+        <button class="btn btn-check" id="check-btn-2" type="button" onclick="checkPart(2)">✓ Check Answers (Part 2)</button>
+        <span class="part-score-banner" id="score-banner-2">Not checked yet</span>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-secondary" type="button" onclick="goToStep(1)">← Previous: Part 1</button>
+        <button class="btn btn-red" type="button" onclick="goToStep(3)">Next: Part 3 →</button>
+      </div>
+    </section>
+
+    <!-- PART 3: WORD FORMATION -->
+    <section class="section-card" id="section-3">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Part 3 • Use of English</span>
+          <h2 class="section-title">Word Formation</h2>
+          <p class="section-desc">Use the word in <strong>CAPITALS</strong> to form a single word that fits each gap (17–24).</p>
+        </div>
+        <div class="marks-chip">8 Questions • 8 Marks</div>
+      </div>
+
+      <div class="passage-box">
+        <h3>Competitive Mountain Biking &amp; Biomechanics</h3>
+        <p>
+          Downhill mountain biking is a brutal test of balance, courage, and raw physical <span class="gap-num">17</span> <input type="text" class="answer-box inline-input" id="p3-17" placeholder="Gap 17" /> <span class="stem-tag">STRONG</span>. As riders drop over jagged boulders and tree roots at fifty kilometers per hour, their arms and legs act as natural shock absorbers.
+        </p>
+        <p>
+          Sports scientists study how riders adjust their body <span class="gap-num">18</span> <input type="text" class="answer-box inline-input" id="p3-18" placeholder="Gap 18" /> <span class="stem-tag">HIGH</span> when entering sharp banked corners. Staying low keeps the center of gravity stable and prevents an <span class="gap-num">19</span> <input type="text" class="answer-box inline-input" id="p3-19" placeholder="Gap 19" /> <span class="stem-tag">EXPECT</span> slide into the dirt.
+        </p>
+        <p>
+          Core stability is equally critical because sudden impacts can quickly tire an <span class="gap-num">20</span> <input type="text" class="answer-box inline-input" id="p3-20" placeholder="Gap 20" /> <span class="stem-tag">EXPERIENCE</span> cyclist. To build endurance, top competitors spend hours doing <span class="gap-num">21</span> <input type="text" class="answer-box inline-input" id="p3-21" placeholder="Gap 21" /> <span class="stem-tag">EXPLODE</span> jump training in the gym rather than simply pedaling uphill.
+        </p>
+        <p>
+          Modern bike engineers also focus on frame <span class="gap-num">22</span> <input type="text" class="answer-box inline-input" id="p3-22" placeholder="Gap 22" /> <span class="stem-tag">FLEX</span> so that frames absorb harsh landings without snapping. Wearing a certified helmet is non-negotiable, since even a minor fall without proper <span class="gap-num">23</span> <input type="text" class="answer-box inline-input" id="p3-23" placeholder="Gap 23" /> <span class="stem-tag">PROTECT</span> can end a rider’s <span class="gap-num">24</span> <input type="text" class="answer-box inline-input" id="p3-24" placeholder="Gap 24" /> <span class="stem-tag">COMPETE</span> season early.
+        </p>
+      </div>
+
+      <div id="part3-feedback"></div>
+
+      <div class="check-bar">
+        <button class="btn btn-check" id="check-btn-3" type="button" onclick="checkPart(3)">✓ Check Answers (Part 3)</button>
+        <span class="part-score-banner" id="score-banner-3">Not checked yet</span>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-secondary" type="button" onclick="goToStep(2)">← Previous: Part 2</button>
+        <button class="btn btn-red" type="button" onclick="goToStep(4)">Next: Part 4 →</button>
+      </div>
+    </section>
+
+    <!-- PART 4: KEY WORD TRANSFORMATION -->
+    <section class="section-card" id="section-4">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Part 4 • Use of English</span>
+          <h2 class="section-title">Key Word Transformation</h2>
+          <p class="section-desc">Complete the second sentence using <strong>2 to 5 words</strong> including the unchanged <strong>KEY word</strong>. Up to 2 marks each (partial credit supported).</p>
+        </div>
+        <div class="marks-chip">6 Questions • 12 Marks</div>
+      </div>
+
+      <div class="q-list" id="part4-questions"></div>
+
+      <div class="check-bar">
+        <button class="btn btn-check" id="check-btn-4" type="button" onclick="checkPart(4)">✓ Check Answers (Part 4)</button>
+        <span class="part-score-banner" id="score-banner-4">Not checked yet</span>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-secondary" type="button" onclick="goToStep(3)">← Previous: Part 3</button>
+        <button class="btn btn-red" type="button" onclick="goToStep(5)">Next: Part 5 →</button>
+      </div>
+    </section>
+
+    <!-- PART 5: MULTIPLE CHOICE -->
+    <section class="section-card" id="section-5">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Part 5 • Reading</span>
+          <h2 class="section-title">Multiple Choice Reading</h2>
+          <p class="section-desc">Read the article below and choose the best answer (A, B, C, or D) for questions 31–36. Each question is worth 2 marks.</p>
+        </div>
+        <div class="marks-chip">6 Questions • 12 Marks</div>
+      </div>
+
+      <div class="passage-box">
+        <h3>Red Dust &amp; Solder: A Teen Team’s Mars Rover Gamble</h3>
+        <p>
+          Two weeks before the international Mars Rover Challenge in Utah, Team Ironwood’s robotic arm refused to close its aluminum fingers. In the fluorescent glare of a converted high school auto shop, six teenagers stared at a tangle of crimson wires and half-eaten pizza boxes. Their entry, a six-wheeled rover nicknamed <em>Redline</em>, had already survived eight months of late-night machining and bruised knuckles, yet a single stubborn circuit board threatened to end their trip before the desert trials even began.
+        </p>
+        <p>
+          Unlike university finalists funded by aerospace sponsors, Team Ironwood raised money by repairing lawnmowers, hosting weekend coding workshops, and persuading a local bike shop to donate discarded gear cables. Captain Mateo Alvarez insisted that their shoestring budget actually sharpened their engineering instincts. “When you can’t afford to order a replacement titanium bracket overnight,” he explained, “you learn to design things that don’t break in the first place.”
+        </p>
+        <p>
+          The competition itself was designed to mimic real planetary exploration. Teams operated their rovers from inside a windowless command tent, relying solely on delayed camera feeds while steering across steep sandstone slopes. The hardest stage required the rover to scoop up dry soil, analyze it for signs of microbial life, and deliver a small wrench to a simulated astronaut base—all within forty-five minutes.
+        </p>
+        <p>
+          When <em>Redline</em> rolled onto the starting line beneath a blistering midday sun, its suspension immediately impressed the judges by absorbing sharp ledges smoothly. However, twenty minutes into the run, fine red dust clogged the wrist sensor. Instead of panicking, software lead Dev Patel switched to manual angle estimates calculated on scrap paper during the flight to Utah. Slowly, almost agonizingly, the mechanical claw nudged the wrench onto the target tray with forty seconds remaining on the clock.
+        </p>
+        <p>
+          Team Ironwood finished fourth overall out of thirty-six squads—missing the podium by a fraction of a point. Back in the pit area, nobody looked disappointed. They had built a machine capable of outsmarting desert dust on a fraction of their rivals’ budgets, and they were already sketching upgrades for next year’s chassis on the back of a soda cup.
+        </p>
+      </div>
+
+      <div class="q-list" id="part5-questions"></div>
+
+      <div class="check-bar">
+        <button class="btn btn-check" id="check-btn-5" type="button" onclick="checkPart(5)">✓ Check Answers (Part 5)</button>
+        <span class="part-score-banner" id="score-banner-5">Not checked yet</span>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-secondary" type="button" onclick="goToStep(4)">← Previous: Part 4</button>
+        <button class="btn btn-red" type="button" onclick="goToStep(6)">Next: Part 6 →</button>
+      </div>
+    </section>
+
+    <!-- PART 6: GAPPED TEXT -->
+    <section class="section-card" id="section-6">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Part 6 • Reading</span>
+          <h2 class="section-title">Gapped Text</h2>
+          <p class="section-desc">Six sentences have been removed from the article. Select the sentence (A–G) that best fits each gap (37–42). Used sentences are automatically crossed out above. 2 marks each.</p>
+        </div>
+        <div class="marks-chip">6 Questions • 12 Marks</div>
+      </div>
+
+      <div class="sentence-pool" id="part6-pool">
+        <h4>Removed Sentences (Shuffled A–G — 1 Extra Distractor)</h4>
+        <ul id="part6-pool-list"></ul>
+      </div>
+
+      <div class="passage-box">
+        <h3>Urban Parkour Architecture &amp; Spatial Awareness</h3>
+        <p>
+          Walk through a modern city plaza with an architect and they will point out symmetry, shade, and pedestrian flow. <span class="gap-num">37</span> <select class="answer-box inline-select" id="p6-37" aria-label="Gap 37" onchange="updatePart6Used()"></select> To a trained parkour athlete, every concrete ledge, steel railing, and brick wall forms an interconnected sequence of possibilities.
+        </p>
+        <p>
+          This way of reading urban space is known among practitioners as “parkour vision.” <span class="gap-num">38</span> <select class="answer-box inline-select" id="p6-38" aria-label="Gap 38" onchange="updatePart6Used()"></select> Learning to judge distances accurately takes years of quiet repetition rather than reckless leaps.
+        </p>
+        <p>
+          Safety is actually one of the strictest unspoken rules inside serious parkour communities. <span class="gap-num">39</span> <select class="answer-box inline-select" id="p6-39" aria-label="Gap 39" onchange="updatePart6Used()"></select> Only after confirming the surface is solid do they attempt any jump at full speed.
+        </p>
+        <p>
+          Because of this athletic interest, several European cities have begun collaborating with traceurs when designing public youth parks. <span class="gap-num">40</span> <select class="answer-box inline-select" id="p6-40" aria-label="Gap 40" onchange="updatePart6Used()"></select> These purpose-built zones invite teenagers to train creatively without damaging historic monuments.
+        </p>
+        <p>
+          Beyond physical strength, the discipline reshapes how athletes respond to everyday obstacles and stress. <span class="gap-num">41</span> <select class="answer-box inline-select" id="p6-41" aria-label="Gap 41" onchange="updatePart6Used()"></select> That mindset carries directly into school exams, team sports, and problem-solving projects.
+        </p>
+        <p>
+          Whether leaping across a sunlit courtyard or balancing quietly along a narrow beam, parkour celebrates human adaptability. <span class="gap-num">42</span> <select class="answer-box inline-select" id="p6-42" aria-label="Gap 42" onchange="updatePart6Used()"></select> In an increasingly screen-bound world, it offers a bold reminder that the city itself can become a playground for focused movement.
+        </p>
+      </div>
+
+      <div id="part6-feedback"></div>
+
+      <div class="check-bar">
+        <button class="btn btn-check" id="check-btn-6" type="button" onclick="checkPart(6)">✓ Check Answers (Part 6)</button>
+        <span class="part-score-banner" id="score-banner-6">Not checked yet</span>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-secondary" type="button" onclick="goToStep(5)">← Previous: Part 5</button>
+        <button class="btn btn-red" type="button" onclick="goToStep(7)">Next: Part 7 →</button>
+      </div>
+    </section>
+
+    <!-- PART 7: MULTIPLE MATCHING -->
+    <section class="section-card" id="section-7">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Part 7 • Reading</span>
+          <h2 class="section-title">Multiple Matching</h2>
+          <p class="section-desc">Match each shuffled statement (43–52) to the correct profile (A, B, C, or D). 1 mark each.</p>
+        </div>
+        <div class="marks-chip">10 Questions • 10 Marks</div>
+      </div>
+
+      <div class="profiles-grid">
+        <div class="profile-card">
+          <h4>A • Lucas Meyer — E-Sports Strategist</h4>
+          <p>People assume competitive gaming is just fast reflexes, yet my job as team captain is mostly communication and pattern recognition. I spend two evenings a week reviewing recorded matches from rival squads to predict their opening tactics. When a tournament arena gets loud and chaotic, staying calm inside the voice channel matters far more than landing flashy individual plays. Winning feels best when a strategy we sketched on a whiteboard works flawlessly on stage.</p>
+        </div>
+        <div class="profile-card">
+          <h4>B • Omar Haddad — Astrophotographer</h4>
+          <p>To photograph distant galaxies clearly, my dad and I drive two hours away from city streetlights into dry mountain valleys. Setting up the tracking mount and aligning it with the North Star has to be done accurately before the freezing night really sets in. A single crisp image might require stacking eighty long-exposure photos taken over four hours. Watching faint purple dust clouds slowly appear on my laptop screen makes every cold toe completely worthwhile.</p>
+        </div>
+        <div class="profile-card">
+          <h4>C • Eli Brooks — Game Sound Designer</h4>
+          <p>Most players barely notice great audio until it’s missing, which is what hooked me on sound design. I carry a portable microphone everywhere to record unusual textures—crushing dry leaves, slamming heavy gym doors, or tapping steel water bottles. Back in my bedroom studio, I layer and stretch those recordings to create footsteps, laser blasts, and distant storm thunder for indie video games. Hearing a raw everyday noise transform into sci-fi atmosphere never gets old.</p>
+        </div>
+        <div class="profile-card">
+          <h4>D • Rafael Cruz — Endurance Cyclist</h4>
+          <p>Two-hundred-kilometer solo rides taught me that your legs rarely quit before your mind tries to negotiate a shortcut. I break massive climbs into tiny checkpoints—just reaching the next mile marker or shaded bend in the road. Eating small snacks every forty minutes prevents the sudden energy crash cyclists call “bonking.” Crossing the finish line exhausted alongside friends who pushed through the same headwinds creates a bond you can’t fake.</p>
+        </div>
+      </div>
+
+      <div class="q-list" id="part7-questions"></div>
+
+      <div class="check-bar">
+        <button class="btn btn-check" id="check-btn-7" type="button" onclick="checkPart(7)">✓ Check Answers (Part 7)</button>
+        <span class="part-score-banner" id="score-banner-7">Not checked yet</span>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn btn-secondary" type="button" onclick="goToStep(6)">← Previous: Part 6</button>
+        <button class="btn btn-gold" type="button" onclick="openResults()">📊 Submit &amp; View Results →</button>
+      </div>
+    </section>
+
+    <!-- RESULTS DASHBOARD -->
+    <section class="section-card" id="section-results">
+      <div class="results-hero">
+        <div>
+          <h2 id="res-title">Cambridge B2 First — Performance Report</h2>
+          <div id="res-student-meta" style="font-size: 0.98rem; opacity: 0.95;">Student: — | Date: —</div>
+          <div class="cefr-badge" id="res-cefr">CEFR Level: —</div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 2.6rem; font-weight: 900; line-height: 1; color: #DFC481;" id="res-total-score">0 / 70</div>
+          <div style="font-size: 1.1rem; font-weight: 700; margin-top: 0.25rem;" id="res-total-pct">0% Overall</div>
+        </div>
+      </div>
+
+      <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+        <button class="btn btn-print" type="button" onclick="window.print()">🖨️ Print Results</button>
+        <button class="btn btn-red" type="button" onclick="goToStep(1)">↺ Return to Activities</button>
+      </div>
+
+      <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Section Breakdown</h3>
+      <div class="breakdown-grid" id="res-breakdown-grid"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Marks Earned vs. Max Marks (Parts 1–7)</h3>
+          <div id="barChartContainer"></div>
+        </div>
+        <div class="chart-card" style="display: flex; flex-direction: column; align-items: center;">
+          <h3 style="width: 100%;">Correct / Incorrect / Unanswered</h3>
+          <div id="donutChartContainer" style="margin-top: 0.4rem;"></div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom: 1.5rem;">
+        <h3>Core Skill Mastery Bars</h3>
+        <div id="skillBarsContainer"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>8 Specific Study Recommendations</h3>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Tailored dynamically based on your answers and results across Parts 1–7.</p>
+        <div class="recs-grid" id="recsContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       IMAGE1 MULTI-EXTENSION FALLBACK PROBE (JPG -> PNG -> JPEG -> WEBP -> SVG)
+       ========================================================================== */
+    (function setupImage1Fallback() {
+      const exts = ["Image1.jpg", "Image1.png", "Image1.jpeg", "Image1.webp"];
+      let idx = 0;
+      const img = document.getElementById("introImage1");
+      if (!img) return;
+      img.onerror = function () {
+        idx++;
+        if (idx < exts.length) {
+          img.src = exts[idx];
+        } else {
+          const wrap = document.getElementById("introLogoContainer");
+          wrap.innerHTML = `
+            <svg viewBox="0 0 380 112" style="max-width:360px; width:100%; height:auto; display:block; margin:0 auto;">
+              <rect x="4" y="4" width="372" height="104" rx="14" fill="#AA0000" stroke="#B3995D" stroke-width="5"/>
+              <text x="190" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="21" font-weight="900" fill="#FFFFFF">MR. ROCHA’S ENGLISH CLASS</text>
+              <text x="190" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#DFC481" letter-spacing="2">CAMBRIDGE B2 FIRST</text>
+            </svg>
+          `;
+        }
+      };
+    })();
+
+    /* ==========================================================================
+       UTILITY: FISHER-YATES SHUFFLE & TOAST
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    /* ==========================================================================
+       DATA: ALL 7 PARTS (100% ORIGINAL, NO REPEATS, 52 QUESTIONS, 70 MARKS)
+       ========================================================================== */
+    const part1Data = [
+      { id: 1, prompt: "Gap 1 — “…requires engineers to ___ up with creative solutions…”", options: ["come", "bring", "turn", "make"], answer: "come", exp: "‘Come up with’ is a phrasal verb meaning to invent or produce an idea/solution." },
+      { id: 2, prompt: "Gap 2 — “Every onboard processor must ___ decisions in milliseconds…”", options: ["make", "do", "give", "set"], answer: "make", exp: "‘Make decisions’ is a fixed verb-noun collocation." },
+      { id: 3, prompt: "Gap 3 — “…mathematical models to ___ track of their exact position…”", options: ["keep", "hold", "stay", "grab"], answer: "keep", exp: "‘Keep track of’ is an idiom meaning to monitor continuously." },
+      { id: 4, prompt: "Gap 4 — “…minor software bugs frequently ___ to spectacular crashes…”", options: ["lead", "cause", "result", "bring"], answer: "lead", exp: "‘Lead to’ is followed by a noun/result (‘cause’ does not take ‘to’)." },
+      { id: 5, prompt: "Gap 5 — “…student teams take ___ in analyzing flight logs…”", options: ["pride", "care", "part", "place"], answer: "pride", exp: "‘Take pride in + -ing’ means to feel satisfaction about doing something well." },
+      { id: 6, prompt: "Gap 6 — “…autonomous drones are beginning to ___ human champions…”", options: ["beat", "win", "gain", "earn"], answer: "beat", exp: "You ‘beat’ an opponent/champion; you ‘win’ a match or prize." },
+      { id: 7, prompt: "Gap 7 — “…this technology holds immense ___ for search-and-rescue missions…”", options: ["potential", "chance", "effort", "power"], answer: "potential", exp: "‘Hold immense potential for’ is a strong academic collocation." },
+      { id: 8, prompt: "Gap 8 — “…where sending people would put lives at ___.”", options: ["risk", "danger", "harm", "threat"], answer: "risk", exp: "Fixed prepositional phrase: ‘put lives at risk’." }
+    ];
+
+    const part2Data = [
+      { id: 9, answers: ["on"], exp: "Fixed expression: ‘on a single breath of air’." },
+      { id: 10, answers: ["of"], exp: "Preposition after ‘a fraction’: ‘a fraction of its normal size’." },
+      { id: 11, answers: ["order"], exp: "Purpose linker: ‘in order to move downward’." },
+      { id: 12, answers: ["than"], exp: "Comparative structure: ‘denser than the surrounding seawater’." },
+      { id: 13, answers: ["while", "as", "and"], exp: "Conjunction linking simultaneous actions." },
+      { id: 14, answers: ["in"], exp: "Fixed phrase: ‘in case someone blacks out’." },
+      { id: 15, answers: ["as"], exp: "Comparison structure: ‘just as much as’." },
+      { id: 16, answers: ["ever"], exp: "Emphatic adverb in negative rule: ‘nobody is ever allowed’." }
+    ];
+
+    const part3Data = [
+      { id: 17, stem: "STRONG", answers: ["strength"], exp: "Noun needed after ‘raw physical’: strength." },
+      { id: 18, stem: "HIGH", answers: ["height"], exp: "Noun needed after ‘adjust their body’: height." },
+      { id: 19, stem: "EXPECT", answers: ["unexpected"], exp: "Negative adjective describing a surprise slide: unexpected." },
+      { id: 20, stem: "EXPERIENCE", answers: ["inexperienced"], exp: "Negative adjective fitting context: inexperienced." },
+      { id: 21, stem: "EXPLODE", answers: ["explosive"], exp: "Adjective describing powerful jump training: explosive." },
+      { id: 22, stem: "FLEX", answers: ["flexibility"], exp: "Noun after ‘frame’: flexibility." },
+      { id: 23, stem: "PROTECT", answers: ["protection"], exp: "Noun after ‘proper’: protection." },
+      { id: 24, stem: "COMPETE", answers: ["competitive"], exp: "Adjective modifying ‘season’: competitive." }
+    ];
+
+    const part4Data = [
+      {
+        id: 25,
+        lead: "I haven’t seen an autonomous drone race this fast for two years.",
+        key: "SINCE",
+        before: "It has been two years ",
+        after: " an autonomous drone race this fast.",
+        exact: ["since i last saw", "since i saw"],
+        partA: "since",
+        partB: "saw",
+        exp: "Time pattern: ‘It has been [duration] since + past simple’."
+      },
+      {
+        id: 26,
+        lead: "“You shouldn’t dive without a safety partner,” the coach warned Omar.",
+        key: "ADVISED",
+        before: "The coach ",
+        after: " dive without a safety partner.",
+        exact: ["advised omar not to", "advised him not to"],
+        partA: "advised",
+        partB: "not to",
+        exp: "Reporting verb pattern: ‘advise someone not to do something’."
+      },
+      {
+        id: 27,
+        lead: "The judges cancelled the outdoor trial because of heavy dust.",
+        key: "CALLED",
+        before: "The outdoor trial ",
+        after: " because of heavy dust.",
+        exact: ["was called off", "got called off"],
+        partA: "called",
+        partB: "off",
+        exp: "Passive phrasal verb for ‘cancel’: ‘was called off’."
+      },
+      {
+        id: 28,
+        lead: "We couldn’t afford to buy a titanium bracket for the rover.",
+        key: "EXPENSIVE",
+        before: "A titanium bracket was ",
+        after: " to buy for the rover.",
+        exact: ["too expensive for us"],
+        partA: "too expensive",
+        partB: "for us",
+        exp: "Structure: ‘too + adjective + for someone + to-infinitive’."
+      },
+      {
+        id: 29,
+        lead: "I regret not bringing a spare microphone to the stadium.",
+        key: "WISH",
+        before: "I ",
+        after: " a spare microphone to the stadium.",
+        exact: ["wish i had brought"],
+        partA: "wish",
+        partB: "had brought",
+        exp: "Past regret: ‘I wish + past perfect’."
+      },
+      {
+        id: 30,
+        lead: "Nobody on the cycling team rode faster than Rafael.",
+        key: "FASTEST",
+        before: "Rafael was ",
+        after: " on the cycling team.",
+        exact: ["the fastest rider", "the fastest cyclist"],
+        partA: "the fastest",
+        partB: "rider",
+        exp: "Superlative transformation: ‘the fastest rider/cyclist’."
+      }
+    ];
+
+    const part5Data = [
+      {
+        id: 31,
+        prompt: "What problem nearly prevented Team Ironwood from traveling to Utah?",
+        options: [
+          "A malfunction in their rover’s robotic hand shortly before the deadline.",
+          "Their school auto shop ran out of space to store the wheels.",
+          "Their main aerospace sponsor unexpectedly withdrew funding.",
+          "The team missed their flight because of a snowstorm."
+        ],
+        answer: "A malfunction in their rover’s robotic hand shortly before the deadline.",
+        exp: "Paragraph 1 says the robotic arm refused to close its aluminum fingers two weeks before the event."
+      },
+      {
+        id: 32,
+        prompt: "Why did Mateo Alvarez believe having a small budget helped the team?",
+        options: [
+          "It forced them to build stronger, more reliable parts from the start.",
+          "It allowed them to spend less time testing their software.",
+          "Judges automatically gave extra points to self-funded squads.",
+          "They could borrow brand-new motors from rival universities."
+        ],
+        answer: "It forced them to build stronger, more reliable parts from the start.",
+        exp: "Mateo says when you can’t order replacements overnight, ‘you learn to design things that don’t break in the first place’."
+      },
+      {
+        id: 33,
+        prompt: "What made operating the rover inside the command tent especially difficult?",
+        options: [
+          "Teams had to steer solely through delayed camera views with no direct sight.",
+          "Astronauts constantly interrupted the team with confusing radio requests.",
+          "The tent was flooded by desert rain during the forty-five-minute stage.",
+          "Only one student was allowed to enter the tent per mission."
+        ],
+        answer: "Teams had to steer solely through delayed camera views with no direct sight.",
+        exp: "Paragraph 3 notes they worked from a windowless command tent using delayed camera feeds."
+      },
+      {
+        id: 34,
+        prompt: "How did Dev Patel solve the sensor failure during the desert run?",
+        options: [
+          "He guided the arm manually using earlier hand-written calculations.",
+          "He ran out onto the course to wipe the dust off the camera lens.",
+          "He restarted the entire rover and waited for the dust storm to pass.",
+          "He switched control of the wrench to a backup drone."
+        ],
+        answer: "He guided the arm manually using earlier hand-written calculations.",
+        exp: "Paragraph 4 states Dev switched to manual angle estimates calculated on scrap paper."
+      },
+      {
+        id: 35,
+        prompt: "What does ‘shoestring budget’ in paragraph 2 suggest?",
+        options: [
+          "Very little money available to spend.",
+          "Funds reserved exclusively for athletic shoes.",
+          "A complicated accounting system.",
+          "A generous government grant."
+        ],
+        answer: "Very little money available to spend.",
+        exp: "A ‘shoestring budget’ is an idiom meaning a very small or tight amount of money."
+      },
+      {
+        id: 36,
+        prompt: "What was the team’s attitude after placing fourth overall?",
+        options: [
+          "Proud of what they achieved and eager to improve for next year.",
+          "Bitter about missing the podium by less than a point.",
+          "Exhausted and ready to quit robotics permanently.",
+          "Surprised that judges didn’t disqualify the winning university."
+        ],
+        answer: "Proud of what they achieved and eager to improve for next year.",
+        exp: "Paragraph 5 says nobody looked disappointed and they were already sketching upgrades on a soda cup."
+      }
+    ];
+
+    const part6PoolOriginal = [
+      { key: "s1", text: "Walk through the same plaza with a parkour athlete, however, and an entirely different blueprint emerges." },
+      { key: "s2", text: "It trains the eye to notice height differences, landing angles, and potential grip points in an instant." },
+      { key: "s3", text: "Before touching any ledge or rail, experienced athletes always test it with their hands and weight for stability." },
+      { key: "s4", text: "These custom plazas include textured concrete blocks, sturdy steel bars, and soft shock-absorbing flooring." },
+      { key: "s5", text: "Instead of seeing a barrier as a dead end, traceurs immediately search for a creative route over or around it." },
+      { key: "s6", text: "It turns ordinary concrete surroundings into a test of balance, patience, and self-trust." },
+      { key: "dist", text: "Traditional museum tours rarely allow visitors to run inside narrow marble hallways during opening hours." }
+    ];
+
+    const part6Answers = { 37: "s1", 38: "s2", 39: "s3", 40: "s4", 41: "s5", 42: "s6" };
+
+    const part7Data = [
+      { id: 43, prompt: "Which person studies past performances of opponents to anticipate their moves?", answer: "A", exp: "Lucas (A): ‘reviewing recorded matches from rival squads to predict their opening tactics’." },
+      { id: 44, prompt: "Which person travels far away from bright urban lights to capture clear images?", answer: "B", exp: "Omar (B): ‘drive two hours away from city streetlights into dry mountain valleys’." },
+      { id: 45, prompt: "Which person records ordinary noises outdoors to transform them electronically?", answer: "C", exp: "Eli (C): records crushing leaves, slamming doors, or water bottles to layer into game sounds." },
+      { id: 46, prompt: "Which person divides an exhausting challenge into smaller mental targets?", answer: "D", exp: "Rafael (D): ‘break massive climbs into tiny checkpoints—just reaching the next mile marker’." },
+      { id: 47, prompt: "Which person stresses that keeping a cool head under noise helps the whole group?", answer: "A", exp: "Lucas (A): ‘staying calm inside the voice channel matters far more than landing flashy individual plays’." },
+      { id: 48, prompt: "Which person combines dozens of separate photographs to reveal hidden detail?", answer: "B", exp: "Omar (B): ‘stacking eighty long-exposure photos taken over four hours’." },
+      { id: 49, prompt: "Which person points out that people usually ignore their craft unless it disappears?", answer: "C", exp: "Eli (C): ‘Most players barely notice great audio until it’s missing’." },
+      { id: 50, prompt: "Which person follows a strict eating schedule to prevent sudden fatigue?", answer: "D", exp: "Rafael (D): ‘Eating small snacks every forty minutes prevents the sudden energy crash’." },
+      { id: 51, prompt: "Which person gets the biggest thrill from executing a pre-planned tactic flawlessly?", answer: "A", exp: "Lucas (A): ‘when a strategy we sketched on a whiteboard works flawlessly on stage’." },
+      { id: 52, prompt: "Which person appreciates the deep friendship formed by enduring tough conditions together?", answer: "D", exp: "Rafael (D): ‘friends who pushed through the same headwinds creates a bond you can’t fake’." }
+    ];
+
+    /* ==========================================================================
+       STATE MANAGEMENT
+       ========================================================================== */
+    const sectionTitles = [
+      "Introduction",
+      "Part 1: Multiple-Choice Cloze",
+      "Part 2: Open Cloze",
+      "Part 3: Word Formation",
+      "Part 4: Key Word Transformation",
+      "Part 5: Multiple Choice",
+      "Part 6: Gapped Text",
+      "Part 7: Multiple Matching",
+      "Results Dashboard"
+    ];
+
+    const state = {
+      currentStep: 0,
+      checked: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false },
+      scores: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
+      maxMarks: { 1: 8, 2: 8, 3: 8, 4: 12, 5: 12, 6: 12, 7: 10 },
+      part6ShuffledMap: {}
+    };
+
+    function initWorksheet() {
+      const dateInput = document.getElementById("studentDate");
+      if (dateInput && !dateInput.value) {
+        const now = new Date();
+        dateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      }
+      renderStepNav();
+      renderPart1();
+      renderPart4();
+      renderPart5();
+      renderPart6();
+      renderPart7();
+      updateProgress();
+    }
+
+    function renderStepNav() {
+      const nav = document.getElementById("stepNav");
+      nav.innerHTML = "";
+      const labels = ["Intro", "Part 1", "Part 2", "Part 3", "Part 4", "Part 5", "Part 6", "Part 7", "Results"];
+      labels.forEach((lbl, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "step-pill" + (idx === state.currentStep ? " active" : "") + (idx >= 1 && idx <= 7 && state.checked[idx] ? " done" : "");
+        btn.textContent = lbl;
+        btn.onclick = () => (idx === 8 ? openResults() : goToStep(idx));
+        nav.appendChild(btn);
+      });
+    }
+
+    function goToStep(stepIdx) {
+      state.currentStep = stepIdx;
+      document.querySelectorAll(".section-card").forEach(el => el.classList.remove("active"));
+      document.getElementById(stepIdx === 8 ? "section-results" : `section-${stepIdx}`).classList.add("active");
+      renderStepNav();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateProgress() {
+      const checkedCount = Object.values(state.checked).filter(Boolean).length;
+      const pct = Math.round((checkedCount / 7) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressSectionText").textContent = sectionTitles[state.currentStep] || "Worksheet";
+      document.getElementById("progressPercentText").textContent = `${checkedCount} of 7 parts checked (${pct}%)`;
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-questions");
+      container.innerHTML = "";
+      part1Data.forEach(item => {
+        const shuffledOpts = shuffleArray(item.options);
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `p1-card-${item.id}`;
+        const optsHtml = shuffledOpts.map((opt, idx) => {
+          const letter = ["A", "B", "C", "D"][idx];
+          return `
+            <label class="option-label" data-q="${item.id}" data-val="${opt}">
+              <input type="radio" name="p1-${item.id}" value="${opt}" />
+              <span><strong>${letter}.</strong> ${opt}</span>
+            </label>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="q-prompt"><span class="gap-num">${item.id}</span><span>${item.prompt}</span></div>
+          <div class="options-grid">${optsHtml}</div>
+          <div class="feedback-line" id="p1-fb-${item.id}" style="display:none;"></div>`;
+        container.appendChild(card);
+      });
+    }
+
+    function renderPart4() {
+      const container = document.getElementById("part4-questions");
+      container.innerHTML = "";
+      part4Data.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `p4-card-${item.id}`;
+        card.innerHTML = `
+          <div class="q-prompt"><span class="gap-num">${item.id}</span><span>${item.lead}</span></div>
+          <div><span class="keyword-box">${item.key}</span></div>
+          <p style="margin-top:0.35rem; color: var(--text-primary);">
+            ${item.before}
+            <input type="text" class="answer-box kwt-input" id="p4-${item.id}" placeholder="2 to 5 words..." aria-label="Question ${item.id}" />
+            ${item.after}
+          </p>
+          <div class="feedback-line" id="p4-fb-${item.id}" style="display:none;"></div>`;
+        container.appendChild(card);
+      });
+    }
+
+    function renderPart5() {
+      const container = document.getElementById("part5-questions");
+      container.innerHTML = "";
+      part5Data.forEach(item => {
+        const shuffledOpts = shuffleArray(item.options);
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `p5-card-${item.id}`;
+        const optsHtml = shuffledOpts.map((opt, idx) => {
+          const letter = ["A", "B", "C", "D"][idx];
+          const safe = opt.replace(/"/g, "&quot;");
+          return `
+            <label class="option-label" data-q="${item.id}" data-val="${safe}">
+              <input type="radio" name="p5-${item.id}" value="${safe}" />
+              <span><strong>${letter}.</strong> ${opt}</span>
+            </label>`;
+        }).join("");
+        card.innerHTML = `
+          <div class="q-prompt"><span class="gap-num">${item.id}</span><span>${item.prompt}</span></div>
+          <div class="options-grid" style="grid-template-columns: 1fr;">${optsHtml}</div>
+          <div class="feedback-line" id="p5-fb-${item.id}" style="display:none;"></div>`;
+        container.appendChild(card);
+      });
+    }
+
+    function renderPart6() {
+      const shuffled = shuffleArray(part6PoolOriginal);
+      const letters = ["A", "B", "C", "D", "E", "F", "G"];
+      const listEl = document.getElementById("part6-pool-list");
+      listEl.innerHTML = "";
+      state.part6ShuffledMap = {};
+      shuffled.forEach((item, idx) => {
+        const letter = letters[idx];
+        state.part6ShuffledMap[letter] = item.key;
+        const li = document.createElement("li");
+        li.id = `p6-pool-${letter}`;
+        li.innerHTML = `<strong>${letter}.</strong> ${item.text}`;
+        listEl.appendChild(li);
+      });
+      [37, 38, 39, 40, 41, 42].forEach(num => {
+        const sel = document.getElementById(`p6-${num}`);
+        sel.innerHTML = `<option value="">Choose...</option>` + letters.map(l => `<option value="${l}">${l}</option>`).join("");
+      });
+    }
+
+    function updatePart6Used() {
+      const used = new Set();
+      [37, 38, 39, 40, 41, 42].forEach(num => {
+        const v = document.getElementById(`p6-${num}`).value;
+        if (v) used.add(v);
+      });
+      ["A", "B", "C", "D", "E", "F", "G"].forEach(letter => {
+        const li = document.getElementById(`p6-pool-${letter}`);
+        if (li) li.classList.toggle("used-sentence", used.has(letter));
+      });
+    }
+
+    function renderPart7() {
+      const container = document.getElementById("part7-questions");
+      container.innerHTML = "";
+      const shuffledPrompts = shuffleArray(part7Data);
+      shuffledPrompts.forEach((item, idx) => {
+        const qNum = 43 + idx;
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `p7-card-${item.id}`;
+        const pills = ["A", "B", "C", "D"].map(letter => `
+          <label class="option-label" style="padding: 0.42rem 0.92rem;">
+            <input type="radio" name="p7-${item.id}" value="${letter}" />
+            <span><strong>${letter}</strong></span>
+          </label>`).join("");
+        card.innerHTML = `
+          <div class="q-prompt"><span class="gap-num">${qNum}</span><span>${item.prompt}</span></div>
+          <div class="pill-row">${pills}</div>
+          <div class="feedback-line" id="p7-fb-${item.id}" style="display:none;"></div>`;
+        container.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       GRADING & PERMANENT LOCKING
+       ========================================================================== */
+    function checkPart(partNum) {
+      if (state.checked[partNum]) return;
+      let score = 0;
+
+      if (partNum === 1) {
+        part1Data.forEach(item => {
+          const radios = document.querySelectorAll(`input[name="p1-${item.id}"]`);
+          let selected = null;
+          radios.forEach(r => { if (r.checked) selected = r.value; r.disabled = true; });
+          const card = document.getElementById(`p1-card-${item.id}`);
+          const fb = document.getElementById(`p1-fb-${item.id}`);
+          card.querySelectorAll(".option-label").forEach(lbl => {
+            if (lbl.dataset.val === item.answer) lbl.classList.add("opt-correct");
+            else if (lbl.dataset.val === selected) lbl.classList.add("opt-wrong");
+          });
+          if (selected === item.answer) { score += 1; card.classList.add("correct-card"); fb.innerHTML = `✅ Correct! <strong>${item.answer}</strong> — ${item.exp}`; }
+          else { card.classList.add("incorrect-card"); fb.innerHTML = `❌ Incorrect. Correct answer: <strong>${item.answer}</strong> — ${item.exp}`; }
+          fb.style.display = "block";
+        });
+      }
+
+      if (partNum === 2) {
+        const fbWrap = document.getElementById("part2-feedback");
+        let fbHtml = `<div class="q-list" style="margin-bottom:1rem;">`;
+        part2Data.forEach(item => {
+          const input = document.getElementById(`p2-${item.id}`);
+          const val = input.value.trim().toLowerCase();
+          input.disabled = true;
+          if (item.answers.includes(val)) {
+            score += 1; input.classList.add("state-correct");
+            fbHtml += `<div class="feedback-line" style="border-left:4px solid var(--correct);">✅ Gap ${item.id}: <strong>${val}</strong> — ${item.exp}</div>`;
+          } else {
+            input.classList.add("state-incorrect");
+            fbHtml += `<div class="feedback-line" style="border-left:4px solid var(--incorrect);">❌ Gap ${item.id}: You wrote <em>${val || "(blank)"}</em>. Accepted: <strong>${item.answers.join(" / ")}</strong> — ${item.exp}</div>`;
+          }
+        });
+        fbWrap.innerHTML = fbHtml + `</div>`;
+      }
+
+      if (partNum === 3) {
+        const fbWrap = document.getElementById("part3-feedback");
+        let fbHtml = `<div class="q-list" style="margin-bottom:1rem;">`;
+        part3Data.forEach(item => {
+          const input = document.getElementById(`p3-${item.id}`);
+          const val = input.value.trim().toLowerCase();
+          input.disabled = true;
+          if (item.answers.includes(val)) {
+            score += 1; input.classList.add("state-correct");
+            fbHtml += `<div class="feedback-line" style="border-left:4px solid var(--correct);">✅ Gap ${item.id} (${item.stem}): <strong>${val}</strong> — ${item.exp}</div>`;
+          } else {
+            input.classList.add("state-incorrect");
+            fbHtml += `<div class="feedback-line" style="border-left:4px solid var(--incorrect);">❌ Gap ${item.id} (${item.stem}): Correct answer: <strong>${item.answers[0]}</strong> — ${item.exp}</div>`;
+          }
+        });
+        fbWrap.innerHTML = fbHtml + `</div>`;
+      }
+
+      if (partNum === 4) {
+        part4Data.forEach(item => {
+          const input = document.getElementById(`p4-${item.id}`);
+          const raw = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+          input.disabled = true;
+          const card = document.getElementById(`p4-card-${item.id}`);
+          const fb = document.getElementById(`p4-fb-${item.id}`);
+          const words = raw ? raw.split(" ").length : 0;
+          const hasKey = raw.includes(item.key.toLowerCase());
+          if (item.exact.includes(raw)) {
+            score += 2; input.classList.add("state-correct"); card.classList.add("correct-card");
+            fb.innerHTML = `✅ 2 / 2 marks! <strong>${item.exact[0]}</strong> — ${item.exp}`;
+          } else if (hasKey && words >= 2 && words <= 5 && (raw.includes(item.partA) || raw.includes(item.partB))) {
+            score += 1; input.classList.add("state-partial"); card.classList.add("partial-card");
+            fb.innerHTML = `⚠️ 1 / 2 marks (partial credit). Model answer: <strong>${item.exact[0]}</strong> — ${item.exp}`;
+          } else {
+            input.classList.add("state-incorrect"); card.classList.add("incorrect-card");
+            fb.innerHTML = `❌ 0 / 2 marks. Model answer: <strong>${item.exact[0]}</strong> — ${item.exp}`;
+          }
+          fb.style.display = "block";
+        });
+      }
+
+      if (partNum === 5) {
+        part5Data.forEach(item => {
+          const radios = document.querySelectorAll(`input[name="p5-${item.id}"]`);
+          let selected = null;
+          radios.forEach(r => { if (r.checked) selected = r.value; r.disabled = true; });
+          const card = document.getElementById(`p5-card-${item.id}`);
+          const fb = document.getElementById(`p5-fb-${item.id}`);
+          card.querySelectorAll(".option-label").forEach(lbl => {
+            if (lbl.dataset.val === item.answer) lbl.classList.add("opt-correct");
+            else if (lbl.dataset.val === selected) lbl.classList.add("opt-wrong");
+          });
+          if (selected === item.answer) { score += 2; card.classList.add("correct-card"); fb.innerHTML = `✅ 2 / 2 marks! ${item.exp}`; }
+          else { card.classList.add("incorrect-card"); fb.innerHTML = `❌ 0 / 2 marks. Correct answer: <strong>${item.answer}</strong> — ${item.exp}`; }
+          fb.style.display = "block";
+        });
+      }
+
+      if (partNum === 6) {
+        const fbWrap = document.getElementById("part6-feedback");
+        let fbHtml = `<div class="q-list" style="margin-bottom:1rem;">`;
+        const keyToLetter = {};
+        Object.entries(state.part6ShuffledMap).forEach(([l, k]) => { keyToLetter[k] = l; });
+        [37, 38, 39, 40, 41, 42].forEach(num => {
+          const sel = document.getElementById(`p6-${num}`);
+          const chosen = sel.value;
+          sel.disabled = true;
+          const correctLetter = keyToLetter[part6Answers[num]];
+          if (chosen === correctLetter) {
+            score += 2; sel.classList.add("state-correct");
+            fbHtml += `<div class="feedback-line" style="border-left:4px solid var(--correct);">✅ Gap ${num}: Correct! (<strong>${correctLetter}</strong>) — 2/2 marks</div>`;
+          } else {
+            sel.classList.add("state-incorrect");
+            fbHtml += `<div class="feedback-line" style="border-left:4px solid var(--incorrect);">❌ Gap ${num}: You chose <em>${chosen || "(none)"}</em>. Correct: <strong>${correctLetter}</strong> — 0/2 marks</div>`;
+          }
+        });
+        fbWrap.innerHTML = fbHtml + `</div>`;
+      }
+
+      if (partNum === 7) {
+        part7Data.forEach(item => {
+          const radios = document.querySelectorAll(`input[name="p7-${item.id}"]`);
+          let selected = null;
+          radios.forEach(r => { if (r.checked) selected = r.value; r.disabled = true; });
+          const card = document.getElementById(`p7-card-${item.id}`);
+          const fb = document.getElementById(`p7-fb-${item.id}`);
+          if (selected === item.answer) { score += 1; card.classList.add("correct-card"); fb.innerHTML = `✅ Correct! <strong>${item.answer}</strong> — ${item.exp}`; }
+          else { card.classList.add("incorrect-card"); fb.innerHTML = `❌ Incorrect. Correct profile: <strong>${item.answer}</strong> — ${item.exp}`; }
+          fb.style.display = "block";
+        });
+      }
+
+      state.checked[partNum] = true;
+      state.scores[partNum] = score;
+      const btn = document.getElementById(`check-btn-${partNum}`);
+      btn.disabled = true;
+      btn.textContent = "🔒 Checked & Locked";
+      document.getElementById(`score-banner-${partNum}`).textContent = `Score: ${score} / ${state.maxMarks[partNum]}`;
+      renderStepNav();
+      updateProgress();
+      showToast(`Part ${partNum} checked: ${score} / ${state.maxMarks[partNum]} marks!`);
+    }
+
+    /* ==========================================================================
+       PRECISE CEFR LEVEL CALCULATOR (with – and +)
+       ========================================================================== */
+    function getPreciseCEFR(pct) {
+      if (pct >= 93) return "CEFR C1+ — Exceptional Mastery (186–190 Scale)";
+      if (pct >= 87) return "CEFR C1 — Grade A Pass (180–185 Scale)";
+      if (pct >= 80) return "CEFR C1– — High Grade B / Borderline C1 (177–179 Scale)";
+      if (pct >= 74) return "CEFR B2+ — Strong Grade B Pass (173–176 Scale)";
+      if (pct >= 66) return "CEFR B2 — Solid Grade C Pass (166–172 Scale)";
+      if (pct >= 60) return "CEFR B2– — Borderline Grade C Pass (160–165 Scale)";
+      if (pct >= 53) return "CEFR B1+ — Strong B1 / Approaching B2 (153–159 Scale)";
+      if (pct >= 45) return "CEFR B1 — Solid B1 Foundation (147–152 Scale)";
+      if (pct >= 36) return "CEFR B1– — Developing B1 (140–146 Scale)";
+      if (pct >= 25) return "CEFR A2+ — Upper Elementary (130–139 Scale)";
+      return "CEFR A2 — Elementary Foundation (120–129 Scale)";
+    }
+
+    /* ==========================================================================
+       RESULTS DASHBOARD, SVG CHARTS & 8 RECOMMENDATIONS
+       ========================================================================== */
+    function openResults() {
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const date = document.getElementById("studentDate").value || "Not selected";
+      let total = 0, checkedMax = 0;
+      for (let i = 1; i <= 7; i++) {
+        total += state.scores[i];
+        if (state.checked[i]) checkedMax += state.maxMarks[i];
+      }
+      const incorrectMarks = Math.max(0, checkedMax - total);
+      const unansweredMarks = Math.max(0, 70 - checkedMax);
+      const pct = Math.round((total / 70) * 100);
+
+      document.getElementById("res-student-meta").textContent = `Student: ${name}  |  Date: ${date}`;
+      document.getElementById("res-total-score").textContent = `${total} / 70`;
+      document.getElementById("res-total-pct").textContent = `${pct}% Overall`;
+      document.getElementById("res-cefr").textContent = getPreciseCEFR(pct);
+
+      const grid = document.getElementById("res-breakdown-grid");
+      grid.innerHTML = "";
+      for (let i = 1; i <= 7; i++) {
+        const s = state.scores[i], m = state.maxMarks[i], p = Math.round((s / m) * 100);
+        grid.innerHTML += `
+          <div class="breakdown-card">
+            <h4>Part ${i}</h4>
+            <div class="big-num">${s} / ${m}</div>
+            <div style="font-size:0.84rem; color: var(--text-muted); font-weight:700;">${state.checked[i] ? p + "%" : "Unchecked"}</div>
+          </div>`;
+      }
+
+      renderBarChart();
+      renderDonutChart(total, incorrectMarks, unansweredMarks, pct);
+      renderSkillBars();
+      renderRecommendations(pct);
+      goToStep(8);
+    }
+
+    function renderBarChart() {
+      const colors = ["#AA0000", "#D50A0A", "#B3995D", "#16a34a", "#0284c7", "#856E39", "#e11d48"];
+      const barW = 36, gap = 20, maxH = 140;
+      const svgW = 7 * (barW + gap) + 30;
+      let bars = "";
+      for (let i = 1; i <= 7; i++) {
+        const pct = Math.round((state.scores[i] / state.maxMarks[i]) * 100);
+        const h = Math.max(4, Math.round((pct / 100) * maxH));
+        const x = 18 + (i - 1) * (barW + gap), y = 160 - h;
+        bars += `
+          <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" fill="${colors[i - 1]}" />
+          <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${state.scores[i]}/${state.maxMarks[i]}</text>
+          <text x="${x + barW / 2}" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">P${i}</text>`;
+      }
+      document.getElementById("barChartContainer").innerHTML = `
+        <svg viewBox="0 0 ${svgW} 190" style="width:100%; height:auto; color: var(--text-primary);">
+          <line x1="10" y1="160" x2="${svgW - 10}" y2="160" stroke="currentColor" stroke-opacity="0.3" stroke-width="2" />
+          ${bars}
+        </svg>`;
+    }
+
+    function renderDonutChart(correct, incorrect, unanswered, pct) {
+      const r = 64, c = 2 * Math.PI * r;
+      const cLen = (correct / 70) * c;
+      const iLen = (incorrect / 70) * c;
+      const uLen = (unanswered / 70) * c;
+      document.getElementById("donutChartContainer").innerHTML = `
+        <svg viewBox="0 0 180 180" style="width:175px; height:175px; color: var(--text-primary);">
+          <circle cx="90" cy="90" r="${r}" fill="none" stroke="#64748b" stroke-opacity="0.3" stroke-width="20" />
+          <circle cx="90" cy="90" r="${r}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${cLen} ${c}" transform="rotate(-90 90 90)" />
+          <circle cx="90" cy="90" r="${r}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${iLen} ${c}" stroke-dashoffset="${-cLen}" transform="rotate(-90 90 90)" />
+          <circle cx="90" cy="90" r="${r}" fill="none" stroke="#B3995D" stroke-width="20" stroke-dasharray="${uLen} ${c}" stroke-dashoffset="${-(cLen + iLen)}" transform="rotate(-90 90 90)" />
+          <text x="90" y="88" text-anchor="middle" font-size="25" font-weight="900" fill="currentColor">${pct}%</text>
+          <text x="90" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${correct} / 70 Marks</text>
+        </svg>
+        <div style="display:flex; gap:0.85rem; font-size:0.82rem; font-weight:700; margin-top:0.45rem; flex-wrap:wrap; justify-content:center;">
+          <span style="color:#16a34a;">● Correct (${correct})</span>
+          <span style="color:#dc2626;">● Incorrect (${incorrect})</span>
+          <span style="color:#B3995D;">● Unanswered (${unanswered})</span>
+        </div>`;
+    }
+
+    function renderSkillBars() {
+      const skills = [
+        { name: "Vocabulary & Word Building (Parts 1 & 3)", pct: Math.round(((state.scores[1] + state.scores[3]) / 16) * 100), color: "#AA0000" },
+        { name: "Grammar & Paraphrasing (Parts 2 & 4)", pct: Math.round(((state.scores[2] + state.scores[4]) / 20) * 100), color: "#B3995D" },
+        { name: "Reading Detail & Scanning (Parts 5 & 7)", pct: Math.round(((state.scores[5] + state.scores[7]) / 22) * 100), color: "#16a34a" },
+        { name: "Cohesion & Text Structure (Part 6)", pct: Math.round((state.scores[6] / 12) * 100), color: "#0284c7" }
+      ];
+      document.getElementById("skillBarsContainer").innerHTML = skills.map(sk => `
+        <div class="skill-row">
+          <div class="skill-label"><span>${sk.name}</span><span>${sk.pct}%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:${sk.pct}%; background:${sk.color};"></div></div>
+        </div>`).join("");
+    }
+
+    function renderRecommendations(overallPct) {
+      const recs = [
+        { title: "1. Part 1 • Collocations & Phrasal Verbs", text: state.scores[1] >= 6 ? "Strong command of collocations like 'make decisions' and 'keep track of'!" : "Review high-frequency B2 collocations and phrasal verbs ('come up with', 'lead to', 'put lives at risk')." },
+        { title: "2. Part 2 • Structural Grammar", text: state.scores[2] >= 6 ? "Accurate control of prepositions, comparatives, and linking expressions." : "Look closely at fixed phrases ('on a single breath', 'in case', 'just as much as') before typing each word." },
+        { title: "3. Part 3 • Word Families & Affixes", text: state.scores[3] >= 6 ? "You handle prefixes, suffixes, and negative forms accurately." : "Practice transforming stems into nouns and negative adjectives (e.g., experience → inexperienced, flex → flexibility)." },
+        { title: "4. Part 4 • Key Word Transformations", text: state.scores[4] >= 8 ? "Excellent paraphrasing flexibility across B2 grammar structures." : "Drill reporting verbs ('advised someone not to'), passive phrasal verbs ('was called off'), and past regrets ('wish + past perfect')." },
+        { title: "5. Part 5 • Deep Reading Comprehension", text: state.scores[5] >= 8 ? "Accurate interpretation of attitude, idioms in context, and detail." : "Match every answer to a specific line in the text before locking in your choice, especially for implied meaning." },
+        { title: "6. Part 6 • Cohesion & Flow", text: state.scores[6] >= 8 ? "Strong sense of narrative transitions and paragraph structure." : "Track contrast words ('however', 'instead') and pronoun references linking each removed sentence to the next." },
+        { title: "7. Part 7 • Rapid Scanning", text: state.scores[7] >= 7 ? "You locate specific details across short profiles swiftly and accurately." : "Underline keywords in the prompt first, then scan Profiles A–D for paraphrased meanings." },
+        { title: "8. Weekly Action Plan", text: overallPct >= 74 ? "Solid B2+/C1 performance! Try a timed 75-minute mock test next to build exam stamina." : "Dedicate 15 minutes daily to reviewing the explanations inside your lowest-scoring locked parts above." }
+      ];
+      document.getElementById("recsContainer").innerHTML = recs.map(r => `<div class="rec-card"><strong>${r.title}</strong><span>${r.text}</span></div>`).join("");
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeIcon").textContent = isDark ? "🌙" : "☀️";
+      document.getElementById("themeLabel").textContent = isDark ? "Dark Mode" : "Light Mode";
+    });
+
+    window.addEventListener("DOMContentLoaded", initWorksheet);
+  </script>
+</body>
+</html>
